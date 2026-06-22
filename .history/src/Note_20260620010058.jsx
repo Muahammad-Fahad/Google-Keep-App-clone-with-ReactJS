@@ -1,0 +1,11 @@
+import React from 'react'
+
+export const Note = () => {
+  return (
+    <div className='note'>
+    
+
+    </div>
+  )
+}
+export default Note;

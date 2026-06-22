@@ -1,25 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Header from './Header';
+import Footer from './Footer';
+import CreateNote from './CreateNote';
+import Note from './Note';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+const App=()=>{
+  const [array, setarray]=useState([]);
+
+  const addNote=(input)=>{
+
+    setarray((prvdata)=>{
+      return [...prvdata, input];     
+    });
+    console.log(input);
+  }
+  const deleteitem=(id)=>{
+    setarray((olddata)=>
+      olddata.filter((currdata,index)=>
+    {
+      return index!==id;
+      })
+
+    );
+
+  };
+  
+  
+  return(
+    <>
+    <Header/>
+    <CreateNote addNote={addNote}/>
+
+    {
+      array.map((value,index)=>{
+        return(
+        <Note 
+          key={index}
+          id={index}
+          title={value.title}
+          content={value.content}
+          deleteItems={deleteitem}
+          
+        />
+        );
+      })
+    }
+    <Footer/>
+    </>
   );
 }
-
 export default App;
